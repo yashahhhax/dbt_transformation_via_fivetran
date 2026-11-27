@@ -1,0 +1,25 @@
+name: 'fivetran_dbt_demo'
+version: '1.0.0'
+config-version: 2
+
+profile: 'fivetran_dbt_demo'
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# Fivetran source schemas -- change these to the schema names you set on each connector
+vars:
+  customers_schema: 'GSHEETS_CUSTOMERS'
+  orders_schema: 'GSHEETS_ORDERS'
+
+models:
+  fivetran_dbt_demo:
+    staging:
+      +materialized: view
+      +schema: STAGING
+    marts:
+      +materialized: table
+      +schema: MARTS

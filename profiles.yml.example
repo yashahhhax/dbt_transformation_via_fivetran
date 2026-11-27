@@ -1,0 +1,15 @@
+# Only needed to run dbt locally. Fivetran uses its own destination credentials.
+# Copy to ~/.dbt/profiles.yml and fill in the placeholders.
+fivetran_dbt_demo:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: <account_identifier>          # e.g. abc12345.ap-south-1 (no .snowflakecomputing.com)
+      user: FIVETRAN_USER
+      private_key_path: /path/to/rsa_key.p8   # key pair created during Snowflake setup
+      role: FIVETRAN_ROLE
+      database: FIVETRAN_DEMO
+      warehouse: FIVETRAN_WH
+      schema: DBT_DEV
+      threads: 4

@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: One row per customer, cleaned and typed
+    columns:
+      - name: customer_id
+        tests: [unique, not_null]
+      - name: status
+        tests:
+          - accepted_values:
+              values: ['Active', 'Inactive']
+
+  - name: stg_orders
+    description: One row per order, cleaned and typed
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+      - name: amount
+        tests: [not_null]

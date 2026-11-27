@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: gsheets_customers
+    description: Raw customers data loaded by the Fivetran Google Sheets connector
+    database: FIVETRAN_DEMO
+    schema: "{{ var('customers_schema') }}"
+    loaded_at_field: _fivetran_synced
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+    tables:
+      - name: customers
+
+  - name: gsheets_orders
+    description: Raw orders data loaded by the Fivetran Google Sheets connector
+    database: FIVETRAN_DEMO
+    schema: "{{ var('orders_schema') }}"
+    loaded_at_field: _fivetran_synced
+    tables:
+      - name: orders
