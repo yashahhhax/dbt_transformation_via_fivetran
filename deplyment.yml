@@ -1,0 +1,25 @@
+# Fivetran Transformations for dbt Core
+# Runs the demo models automatically after the Google Sheets connectors finish syncing.
+#
+# Replace the two connection IDs below with your own:
+# Fivetran dashboard -> Connections -> open each Google Sheets connection
+# -> Setup tab -> "Fivetran Connection ID" (looks like: word_word).
+
+jobs:
+  - name: gsheets_demo_after_sync
+    targetName: prod
+    schedule:
+      type: integrated            # trigger after the listed connectors sync
+      integrations:
+        - escapist_thenceforth
+    timeout: 30m
+    retryOnFailure: true
+    steps:
+      - name: check source freshness
+        command: dbt source freshness
+      - name: build staging and marts
+        command: dbt run
+      - name: run data tests
+        command: dbt test
+      - name: capture customer history (SCD2)
+        command: dbt snapshot
