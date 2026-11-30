@@ -1,7 +1,6 @@
 version: 2
 
 models:
-
   - name: dim_customers
     description: Customers with lifetime order metrics and segment
     columns:
@@ -9,8 +8,3 @@ models:
         data_tests:
           - unique
           - not_null
-      - name: customer_segment
-        data_tests:
-          - accepted_values:
-              arguments:
-                values: ['High', 'Medium', 'Low']

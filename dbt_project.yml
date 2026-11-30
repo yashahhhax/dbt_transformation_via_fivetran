@@ -13,7 +13,6 @@ clean-targets: ["target", "dbt_packages"]
 # Fivetran source schemas -- change these to the schema names you set on each connector
 vars:
   customers_schema: 'DEMO'
-  # orders_schema: 'GSHEETS_ORDERS'
 
 models:
   fivetran_dbt_demo:
