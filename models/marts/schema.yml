@@ -6,8 +6,11 @@ models:
     description: Customers with lifetime order metrics and segment
     columns:
       - name: customer_id
-        tests: [unique, not_null]
+        data_tests:
+          - unique
+          - not_null
       - name: customer_segment
-        tests:
+        data_tests:
           - accepted_values:
-              values: ['High', 'Medium', 'Low']
+              arguments:
+                values: ['High', 'Medium', 'Low']

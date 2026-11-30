@@ -5,8 +5,11 @@ models:
     description: One row per customer, cleaned and typed
     columns:
       - name: customer_id
-        tests: [unique, not_null]
+        data_tests:
+          - unique
+          - not_null
       - name: status
-        tests:
+        data_tests:
           - accepted_values:
-              values: ['Active', 'Inactive']
+              arguments:
+                values: ['Active', 'Inactive']
