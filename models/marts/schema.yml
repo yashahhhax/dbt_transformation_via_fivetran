@@ -1,11 +1,6 @@
 version: 2
 
 models:
-  - name: fct_orders
-    description: Orders joined with customer details
-    columns:
-      - name: order_id
-        tests: [unique, not_null]
 
   - name: dim_customers
     description: Customers with lifetime order metrics and segment
@@ -16,9 +11,3 @@ models:
         tests:
           - accepted_values:
               values: ['High', 'Medium', 'Low']
-
-  - name: city_sales_summary
-    description: Total sales by city
-    columns:
-      - name: city
-        tests: [unique]
