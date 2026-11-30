@@ -15,7 +15,6 @@ cleaned as (
         try_to_timestamp_ntz(updated_at::varchar) as updated_at,
         _fivetran_synced                          as synced_at
     from source
-    -- where coalesce(_fivetran_deleted, false) = false
 
 )
 
