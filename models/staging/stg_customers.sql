@@ -13,7 +13,7 @@ cleaned as (
         initcap(trim(city))                       as city,
         initcap(trim(status))                     as status,
         try_to_timestamp_ntz(updated_at::varchar) as updated_at,
-        _fivetran_synced ,.,.,.,                         as synced_at,
+        _fivetran_synced                          as synced_at
     from source
 
 )
