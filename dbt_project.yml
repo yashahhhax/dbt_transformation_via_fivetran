@@ -14,6 +14,9 @@ clean-targets: ["target", "dbt_packages"]
 vars:
   customers_schema: 'DEMO'
 
+on-run-end:
+  - "{{ log_run_results(results) }}"
+
 models:
   fivetran_dbt_demo:
     staging:
